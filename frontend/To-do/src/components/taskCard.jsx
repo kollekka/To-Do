@@ -1,6 +1,14 @@
 import React from 'react';
 import '../style/taskCardStyle.css';
 
+/**
+ * A component that displays a single task.
+ * @param {object} props - The component's props.
+ * @param {object} props.task - The task to display.
+ * @param {Function} props.onDelete - The function to call when the delete button is clicked.
+ * @param {Function} props.onToggle - The function to call when the toggle button is clicked.
+ * @returns {JSX.Element} The rendered TaskCard component.
+ */
 function TaskCard({ task, onDelete, onToggle }) {
   return (
     <div className="task-card">

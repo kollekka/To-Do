@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import TaskCard from './components/taskCard'
 import './style/App.css';
 
+/**
+ * The main application component.
+ * @returns {JSX.Element} The rendered App component.
+ */
 function App() {
   const [tasks, setTasks] = useState([])
 
@@ -15,6 +19,11 @@ useEffect(() => {
         .catch(error => console.error('Error fetching tasks:', error));
   }, [])
 
+  /**
+   * Handles the form submission for creating a new task.
+   * @param {React.FormEvent<HTMLFormElement>} e - The form submission event.
+   * @returns {void}
+   */
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     const title = e.target.task.value.trim();
@@ -34,6 +43,11 @@ useEffect(() => {
     e.target.task.value = '';
   }
 
+  /**
+   * Handles deleting a task.
+   * @param {number} index - The index of the task to delete.
+   * @returns {void}
+   */
   const handleDeleteTask = (index) => {
     event.preventDefault();
     const taskId = tasks[index]._id;
@@ -48,6 +62,11 @@ useEffect(() => {
     .catch(error => console.error('Error deleting task:', error));
   }
 
+  /**
+   * Handles toggling the completed status of a task.
+   * @param {number} index - The index of the task to toggle.
+   * @returns {void}
+   */
   const handleToggleTask = (index) => {
     event.preventDefault();
     const updatedTasks = [...tasks];
