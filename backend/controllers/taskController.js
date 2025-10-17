@@ -1,5 +1,10 @@
 import Tasks from '../models/taskModel.js';
 
+/**
+ * @route GET /api/tasks
+ * @description Get all tasks
+ * @access Public
+ */
 export const getAllTasks = async (req, res) => {
     try {
         const tasks = await Tasks.find();
@@ -10,6 +15,11 @@ export const getAllTasks = async (req, res) => {
     }
 };
 
+/**
+ * @route POST /api/tasks
+ * @description Create a new task
+ * @access Public
+ */
 export const createTask = async (req, res) => {
     const task = new Tasks({
         title: req.body.title,
@@ -25,6 +35,11 @@ export const createTask = async (req, res) => {
     }
 };
 
+/**
+ * @route DELETE /api/tasks/:id
+ * @description Delete a task
+ * @access Public
+ */
 export const deleteTask = async (req, res) => {
     try {
         const { id } = req.params;
